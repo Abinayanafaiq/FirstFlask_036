@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Post Example</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Flask Post Example</h1>
+        <form method="POST" action="/">
+            <label for="user_input">Enter Text:</label>
+            <input type="text" id="user_input" name="user_input" placeholder="Type something..." required>
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if user_input %}
+            <div class="result">
+                <h2>Result:</h2>
+                <p>{{ user_input }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
